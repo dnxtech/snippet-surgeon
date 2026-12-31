@@ -9,7 +9,7 @@ import { deposit } from "../examples/deposit.ts";
 import { createKeyring, payAddressOf } from "../examples/keys.ts";
 import { send } from "../examples/send.ts";
 import { withdraw } from "../examples/withdraw.ts";
-import { startFork, USDT, type Fork } from "../src/standin/fork.ts";
+import { startFork, USDT, type Fork, ADAPTER } from "../src/standin/fork.ts";
 import { startStandIn } from "../src/standin/server.ts";
 
 const amount = (value: string) => parseUnits(value, 18);
@@ -40,6 +40,12 @@ test("deposit, private send and withdraw move made-up tokens through the deploye
   assert.equal(await balance(alice), amount("10"));
   assert.equal(await fork.usdtOf(wallet.address), 0n);
   assert.equal((await fork.usdtOf(chain.forwarderAddress)) - poolBefore, amount("10"));
+
+  // The circuits the check runs are the ones the deployed adapter and forwarder name.
+  const slot = await fork.client.getStorageAt({ address: ADAPTER, slot: "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc" });
+  const code = await fork.client.getCode({ address: `0x${slot!.slice(-40)}` });
+  assert.ok(code!.includes("5f337810d11c37f60cde3e52a0b0bc3fc4516fa3daf94c7f24a359efefe86cc8"), "compliance circuit");
+  assert.equal(chain.transferLogicVerifyingKey, "bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3");
 
   const beforeSend = await resources(alice);
   await send(endpoints, chain, alice, beforeSend, payAddressOf(bob), token, amount("4"));

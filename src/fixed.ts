@@ -16,7 +16,7 @@ export type Flow = keyof typeof FLOWS;
 export const isFlow = (value: string): value is Flow => Object.hasOwn(FLOWS, value);
 
 export const NOTE =
-  "Type-checked against @anomaorg/anoma-app-sdk 2.0.1. Run end to end only on a local fork of BNB Chain with proof checking off; not against Anoma's service.";
+  "Type-checked against @anomaorg/anoma-app-sdk 2.0.1. Run end to end only on a local fork of BNB Chain with proof checking off; Anoma's circuits accept what they build (executed, not proved). Not run against Anoma's service.";
 
 export const filesOf = async (flow: Flow) =>
   Promise.all(FLOWS[flow].map(async (name) => ({ name, code: await readFile(join(ROOT, "examples", name), "utf8") })));

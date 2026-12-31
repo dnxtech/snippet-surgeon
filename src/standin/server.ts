@@ -11,6 +11,7 @@ import { calculateValueRefFromAuth, AuthorityVerifyingKey, initSdk } from "@anom
 import { BaseError, ContractFunctionRevertedError, createWalletClient, type Address, type Hex } from "viem";
 import { bsc } from "viem/chains";
 import { checkParameters, Rejected, type Checked, type WireParameters } from "./checks.ts";
+import { circuitsBuilt, requireAccepted, runCircuits } from "./circuits.ts";
 import { ADAPTER, type Fork } from "./fork.ts";
 import { adapterAbi, buildTransaction } from "./transaction.ts";
 
@@ -49,7 +50,7 @@ const readBody = async (req: IncomingMessage) => {
   return JSON.parse(text);
 };
 
-export const startStandIn = async (fork: Fork) => {
+export const startStandIn = async (fork: Fork, { circuits = circuitsBuilt() } = {}) => {
   await initSdk();
   const configuration: Configuration = JSON.parse(
     await readFile(new URL("./configuration.bsc.json", import.meta.url), "utf8"),
@@ -97,6 +98,10 @@ export const startStandIn = async (fork: Fork) => {
 
   const execute = async (parameters: WireParameters): Promise<Hex> => {
     const { resources, actionTreeRoot } = checkParameters(parameters, await view());
+    const report = circuits
+      ? requireAccepted(await runCircuits(parameters, chain.forwarderAddress, chain.tokens.map((t) => t.address)))
+      : undefined;
+    if (report && report.actionTreeRoot !== actionTreeRoot.toHex()) throw new Rejected("action tree roots differ");
     const isDeposit = resources.some((r) => r.call?.kind === "wrap");
     if (!isDeposit && feePaid(resources) < STAND_IN_FEE) throw new Rejected("the fee is missing or too small");
     const transaction = await buildTransaction(resources, actionTreeRoot, {
@@ -107,7 +112,7 @@ export const startStandIn = async (fork: Fork) => {
         abi: adapterAbi,
         functionName: "latestCommitmentTreeRoot",
       }),
-    });
+    }, report?.resources);
     const { request } = await fork.client.simulateContract({
       account: submitter,
       address: ADAPTER,
@@ -215,6 +220,8 @@ export const startStandIn = async (fork: Fork) => {
   const url = `http://127.0.0.1:${port}`;
 
   return {
+    /** Whether Anoma's circuits check each request here. */
+    circuits,
     url,
     endpoints: { backendUrl: url, indexerUrl: url },
     close: () => {

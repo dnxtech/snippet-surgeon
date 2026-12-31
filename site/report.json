@@ -1,74 +1,74 @@
 {
- "generatedAt": "2026-12-31T14:03:46.495Z",
+ "generatedAt": "2026-12-31T20:57:09.337Z",
  "current": "2.0.1",
  "pages": [
   {
    "page": "sdk-overview",
    "url": "https://docs.anoma.net/sdk-overview",
-   "fetchedAt": "2026-12-31T14:03:44.502Z",
+   "fetchedAt": "2026-12-31T20:57:05.102Z",
    "codeHash": "0727a4e113da7851",
    "blocks": 1
   },
   {
    "page": "getting-started",
    "url": "https://docs.anoma.net/getting-started",
-   "fetchedAt": "2026-12-31T14:03:44.819Z",
+   "fetchedAt": "2026-12-31T20:57:02.365Z",
    "codeHash": "6a2ee8458f3329e6",
    "blocks": 6
   },
   {
    "page": "key-management",
    "url": "https://docs.anoma.net/key-management",
-   "fetchedAt": "2026-12-31T14:03:44.779Z",
+   "fetchedAt": "2026-12-31T20:57:02.905Z",
    "codeHash": "6507408ded8a1e0d",
    "blocks": 12
   },
   {
    "page": "resources",
    "url": "https://docs.anoma.net/resources",
-   "fetchedAt": "2026-12-31T14:03:43.741Z",
+   "fetchedAt": "2026-12-31T20:57:02.442Z",
    "codeHash": "320955f184c1d67f",
    "blocks": 8
   },
   {
    "page": "transfers",
    "url": "https://docs.anoma.net/transfers",
-   "fetchedAt": "2026-12-31T14:03:44.611Z",
+   "fetchedAt": "2026-12-31T20:57:05.297Z",
    "codeHash": "78007dd049466acd",
    "blocks": 10
   },
   {
    "page": "swaps",
    "url": "https://docs.anoma.net/swaps",
-   "fetchedAt": "2026-12-31T14:03:44.279Z",
+   "fetchedAt": "2026-12-31T20:57:02.366Z",
    "codeHash": "43414b93e16acfce",
    "blocks": 4
   },
   {
    "page": "earn",
    "url": "https://docs.anoma.net/earn",
-   "fetchedAt": "2026-12-31T14:03:44.281Z",
+   "fetchedAt": "2026-12-31T20:57:02.441Z",
    "codeHash": "5952553ddf887a86",
    "blocks": 3
   },
   {
    "page": "api-clients",
    "url": "https://docs.anoma.net/api-clients",
-   "fetchedAt": "2026-12-31T14:03:44.362Z",
+   "fetchedAt": "2026-12-31T20:57:05.493Z",
    "codeHash": "04d56d38722e4125",
    "blocks": 18
   },
   {
    "page": "best-practices",
    "url": "https://docs.anoma.net/best-practices",
-   "fetchedAt": "2026-12-31T14:03:44.434Z",
+   "fetchedAt": "2026-12-31T20:57:02.901Z",
    "codeHash": "9d6f46087105defa",
    "blocks": 12
   },
   {
    "page": "build-simple-app",
    "url": "https://docs.anoma.net/build-simple-app",
-   "fetchedAt": "2026-12-31T14:03:44.358Z",
+   "fetchedAt": "2026-12-31T20:57:02.677Z",
    "codeHash": "68dc2ecedc6d9d74",
    "blocks": 11
   }

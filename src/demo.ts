@@ -30,6 +30,11 @@ export const runDemo = async (say: (line: string) => void = console.log) => {
       const wallet = await fork.fundedAccount(amount("10"));
       const balance = async (who: typeof alice) => totalOf(await getResources(endpoints, chain, who), USDT);
 
+      say(
+        standIn.circuits
+          ? "each request is checked by Anoma's own circuit binaries (executed, not proved)"
+          : "Anoma's circuits are not built here, so only the stand-in's own checks apply (see verify/)",
+      );
       say(`fork of block ${fork.forkBlock}; Alice's wallet holds ${units(await fork.usdtOf(wallet.address))}`);
 
       const depositHash = await deposit(endpoints, chain, alice, wallet, token.address, amount("10"));

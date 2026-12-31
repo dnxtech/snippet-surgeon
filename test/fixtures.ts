@@ -65,6 +65,14 @@ export const setup = async () => {
     return new PayloadBuilder(resolved).withAuthorization(alice.authorityKeyPair.privateKey).build();
   };
 
+  /** Alice withdraws `quantity` of her deposited note to a wallet. */
+  const withdrawParameters = (quantity: bigint) => {
+    const resolved = new ParametersDraftResolver(builder, getUserPublicKeysFromKeyring(alice), alice.nullifierKeyPair.nk, chain)
+      .addReceiver({ type: "EvmAddress", address: WALLET, quantity, token })
+      .build([note]);
+    return new PayloadBuilder(resolved).withAuthorization(alice.authorityKeyPair.privateKey).build();
+  };
+
   const view = (created = true): ChainView => ({
     forwarder: chain.forwarderAddress,
     logicRef: chain.transferLogicVerifyingKey,
@@ -75,5 +83,5 @@ export const setup = async () => {
   const wire = (parameters: Parameters<typeof toBackendParameters>[0]) =>
     JSON.parse(JSON.stringify(toBackendParameters(parameters), (_, v) => (typeof v === "bigint" ? String(v) : v))) as WireParameters;
 
-  return { chain, token, alice, bob, mint, note, depositParameters, sendParameters, view, wire, NullifierKey };
+  return { chain, token, alice, bob, mint, note, depositParameters, sendParameters, withdrawParameters, view, wire, NullifierKey };
 };

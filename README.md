@@ -3,7 +3,7 @@
 Finds the AnomaPay SDK doc examples that no longer compile, and gives developers and coding agents replacements
 that do. An independent hackathon project, not affiliated with Anoma or Heliax.
 
-On 2026-12-31, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
+On 2027-01-01, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
 still existed but not at the import path the docs use, and 41 of 85 TypeScript blocks did not type-check.
 The full report is [`site/index.html`](site/index.html).
 
@@ -47,15 +47,39 @@ Give a coding agent the findings and the files, as an MCP server:
 The fork keeps Anoma's deployed protocol adapter and token forwarder. One thing is changed: the proof verifier is
 replaced, so every proof is accepted. A stand-in in `src/standin/` plays Anoma's backend and indexer.
 
+With proofs off the contracts alone would accept a withdrawal backed by nothing. The stand-in therefore re-checks
+signature, ownership, amounts and that a spent note exists, and, once the circuit check below is built, refuses
+anything Anoma's circuits refuse.
+
 | It shows | It does not show |
 |---|---|
-| The replacement code compiles against SDK 2.0.1 and runs | That real proofs can be made for what it builds |
-| A deposit moves tokens through the real Permit2 and forwarder contracts; a withdrawal pays them out | That Anoma's service accepts these requests |
-| The recipient decrypts their record with the SDK and can spend it | That anything is private in a proven sense |
-| The adapter refuses spending the same note twice | That the circuits' spending rules hold |
+| The replacement code compiles against SDK 2.0.1 and runs | That a proof was generated, or verified on chain |
+| Anoma's circuits accept what it builds (with the circuit check) | That Anoma's service accepts these requests |
+| A deposit moves tokens through the real Permit2 and forwarder contracts; a withdrawal pays them out | That anything is private in a proven sense |
+| The recipient decrypts the record with the SDK and can spend it; the adapter refuses a second spend | |
 
-With proofs off the contracts alone would accept a withdrawal backed by nothing. The stand-in therefore re-checks
-signature, ownership, amounts and that a spent note exists. That is our own code, **not Anoma's circuits**.
+## Checked against Anoma's circuits
+
+`verify/` runs Anoma's own two circuit binaries over each request the client builds:
+
+| Circuit | Identifier | Where BNB Chain names it |
+|---|---|---|
+| Transfer (resource logic) | `bcab4a348e091a47…` | the forwarder's token logic |
+| Compliance | `5f337810d11c37f6…` | compiled into the protocol adapter, version 2.0.2 |
+
+A circuit is **executed, not proved**: execution succeeds only if every constraint holds, which is what a proof
+would attest, but no proof is produced. With the check built, the stand-in also puts the circuits' output on chain
+(the forwarder call and the encrypted records), so the balances in the demo are read from records Anoma's own code
+wrote. The mapping from the client's request to the circuits' inputs is ours (`verify/src/main.rs`): Anoma's
+backend does that step in code that is not published.
+
+Needs [Rust](https://rustup.rs) (tested with 1.93) and about 1.2 GB of disk. The first build takes a few minutes.
+
+```bash
+./verify/build.sh
+```
+
+`npm test` and `npm run demo` use it from then on, and skip it when it is not built.
 
 Nobody has run these files against Anoma's service: it needs real funds, or staging credentials from Heliax. Its
 production URLs, as named in Anoma's pull request 90, are `https://pay.v2.prod.heliax.app` and
@@ -67,7 +91,7 @@ on 2026-12-31.
 `examples/client.ts`, `examples/send.ts` and `examples/balance.ts` are adapted from the `examples/balance` app in
 pull request 90 of [`anoma/anoma-app-sdk`](https://github.com/anoma/anoma-app-sdk/pull/90) (Apache-2.0, see
 `LICENSES/`; each file says what changed). New here: `deposit.ts`, `withdraw.ts`, the doc check and its report, the
-stand-in, the CLI and the MCP server. The pull request was still open on 2026-12-31.
+stand-in, the CLI and the MCP server. The pull request was still open on 2027-01-01.
 
 ## Worth knowing about SDK 2.0.1
 
@@ -93,4 +117,5 @@ npm run test:e2e
 
 The second needs Foundry and a BSC RPC to read from (`FORK_URL`, default a public one).
 
-MIT licence, except the three adapted files, which are Apache-2.0.
+MIT licence, except: the three adapted files are Apache-2.0, and `verify/` is GPL-3.0, because it links Anoma's
+GPL-3.0 transfer crates. It is a separate program that the rest only talks to through a pipe.

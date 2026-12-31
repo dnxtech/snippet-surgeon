@@ -4,6 +4,7 @@ import { fromBase64 } from "@anomaorg/anoma-app-sdk/primitives";
 import { concatHex, encodeAbiParameters, keccak256, parseAbi, toHex, type Address, type Hex } from "viem";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import type { Checked } from "./checks.ts";
+import type { CircuitResource } from "./circuits.ts";
 import { encryptRecord } from "./record.ts";
 
 export const adapterAbi = parseAbi([
@@ -65,10 +66,13 @@ export const buildTransaction = async (
   resources: Checked[],
   actionTreeRootDigest: Digest,
   chain: { forwarder: Address; commitmentTreeRoot: Hex; verifierSelector: Hex },
+  /** What Anoma's circuit computed for each resource, in order. Used in place of our own payloads. */
+  circuit?: CircuitResource[],
 ) => {
   const actionTreeRoot = digest(actionTreeRootDigest);
+  const blobs = (payload: string[] = []) => payload.map((blob) => ({ deletionCriterion: NEVER, blob: `0x${blob}` as Hex }));
 
-  const instances = resources.map((item) => ({
+  const instances = resources.map((item, i) => ({
     consumed: item.consumed,
     tag: digest(item.tag),
     logicRef: `0x${item.logicRef}` as Hex,
@@ -91,6 +95,14 @@ export const buildTransaction = async (
         : [],
       applicationPayload: [],
     },
+    ...(circuit && {
+      appData: {
+        resourcePayload: blobs(circuit[i]!.resourcePayload),
+        discoveryPayload: blobs(circuit[i]!.discoveryPayload),
+        externalPayload: blobs(circuit[i]!.externalPayload),
+        applicationPayload: [],
+      },
+    }),
   }));
 
   // With proofs off nothing ties the delta to the amounts, so any key signs it.

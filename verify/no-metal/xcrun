@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stands in for Apple's Metal compiler, which comes only with the full Xcode app.
+# The kernels it would build are for proving on the GPU, which this program never does,
+# so an empty file is enough to build. Every other xcrun call goes to the real tool.
+tool=
+out=
+previous=
+for arg in "$@"; do
+  case "$arg" in metal | metallib) [ -z "$tool" ] && tool=$arg ;; esac
+  [ "$previous" = "-o" ] && out=$arg
+  previous=$arg
+done
+if [ -n "$tool" ] && [ -n "$out" ]; then
+  : >"$out"
+  exit 0
+fi
+exec /usr/bin/xcrun "$@"

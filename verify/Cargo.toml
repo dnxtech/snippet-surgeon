@@ -1,0 +1,24 @@
+# Runs Anoma's published circuits over what the repaired client builds.
+# Separate program, GPL-3.0: it links Anoma's GPL-3.0 transfer resource crates.
+[package]
+name = "circuit-check"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+anoma-rm-risc0 = { version = "=2.1.0" }
+anoma-rm-risc0-gadgets = "=2.1.0"
+anomapay_erc20_library = { git = "https://github.com/anoma/anomapay-erc20-resource", tag = "v2.1.0" }
+anomapay_erc20_witness = { git = "https://github.com/anoma/anomapay-erc20-resource", tag = "v2.1.0" }
+risc0-zkvm = { version = "3.2.0", features = ["prove"] }
+base64 = "0.22"
+hex = "0.4"
+k256 = { version = "0.13", features = ["arithmetic"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+debug = false
+strip = true
