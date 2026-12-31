@@ -7,6 +7,6 @@ On 2026-12-31, 41 of the 85 TypeScript blocks on the SDK documentation pages did
 5 are exported from a different path. The same counts hold for 1.0.0 and 2.0.0; on 0.18.1, 33 blocks fail.
 
 Method: each block is compiled on its own with `tsc --strict`, counting only errors that come from the SDK.
-Full list with page, block and line: LINK
+Full list with page, block and line: https://dnxtech.github.io/snippet-surgeon/
 
 Pull request 90 already updates the example app. Would a pass over the documentation pages against it be useful?

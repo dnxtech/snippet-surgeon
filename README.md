@@ -5,7 +5,7 @@ that do. An independent hackathon project, not affiliated with Anoma or Heliax.
 
 On 2026-12-31, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
 still existed but not at the import path the docs use, and 41 of 85 TypeScript blocks did not type-check.
-The full report is [`site/index.html`](site/index.html).
+The full report is at <https://dnxtech.github.io/snippet-surgeon/> (built into [`site/`](site/index.html)).
 
 ## Use it
 

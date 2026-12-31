@@ -1,6 +1,6 @@
 # Submission kit: BNB Privacy Hackathon (closes 2027-01-15 23:59 UTC)
 
-Nothing here has been sent, posted or uploaded. The answers have not been checked against the live HackQuest form.
+The repository and report page are public. No video, post or form has been sent. The answers have not been checked against the live HackQuest form.
 
 ## Form answers
 
@@ -16,13 +16,16 @@ Nothing here has been sent, posted or uploaded. The answers have not been checke
 - **Tech stack:** TypeScript, viem, TypeScript compiler API, Foundry anvil, Model Context Protocol, Rust and the RISC Zero executor.
 - **Licence and attribution:** MIT; three files adapted from Anoma's pull request 90 are Apache-2.0; `verify/` is GPL-3.0.
 
+## Links
+
+- **Code repository:** https://github.com/dnxtech/snippet-surgeon
+- **App website:** https://dnxtech.github.io/snippet-surgeon/
+
 ## Only you can provide
 
 | Field | Value |
 |---|---|
 | Team details | to fill in |
-| Code repository | `https://github.com/dnxtech/snippet-surgeon` (private on 2026-12-31; judges need it public) |
-| App website | `https://dnxtech.github.io/snippet-surgeon/` once Pages is on; does not exist yet |
 | Video | upload `video/snippet-surgeon.mp4`, then paste its link |
 | X post | post the text below, then paste its link |
 
@@ -43,10 +46,10 @@ LINK
 `npx tsx scripts/make-video.ts` builds `video/snippet-surgeon.mp4` (about 90 seconds, computer voice,
 captions in the `.srt` beside it) from the real output of each command. The AnomaPay track states no video length.
 
-## Order of steps
+## Steps left
 
-1. Push the latest commits.
-2. Decide about `docs/resources/`, `docs/idea-forge/` and `docs/superpowers/`: working notes that become public with the repository.
-3. Make the repository public.
-4. Settings → Actions: enable them (they were off on 2026-12-31). Settings → Pages: source "GitHub Actions". Then run `publish-report`.
-5. Upload the video, post on X, fill in the HackQuest form and submit.
+1. Upload the video.
+2. Post on X with the video or repository link.
+3. Fill in the HackQuest form and submit.
+
+After changing the report page, run the `publish-report` workflow again.

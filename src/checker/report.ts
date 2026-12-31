@@ -91,6 +91,7 @@ code{font-size:.85rem;overflow-wrap:anywhere}small,.kind{opacity:.7}
 <p>The docs import them from <code>@anomaorg/anoma-app-sdk</code>, and ${esc(report.current)} does not export them.
 ${now.movedNames.length} more still exist, but not at the import path the docs use. ${failingBlocks(now).size} of ${totalBlocks} TypeScript blocks on ${report.pages.length} pages do not type-check.
 Checked ${esc(report.generatedAt.slice(0, 10))}.</p>
+<p><a href="https://github.com/dnxtech/snippet-surgeon">Code, fixed examples and how to reproduce this</a></p>
 
 <h2>What fails on which release</h2>
 <p>${failingBlocks(report.results[0]!).size} blocks already fail on ${esc(report.results[0]!.version)}, the oldest release checked. 1.1.0 and 1.2.0 were not checked.</p>
