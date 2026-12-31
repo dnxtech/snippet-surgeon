@@ -3,7 +3,7 @@
 Finds the AnomaPay SDK doc examples that no longer compile, and gives developers and coding agents replacements
 that do. An independent hackathon project, not affiliated with Anoma or Heliax.
 
-On 2027-01-01, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
+On 2026-12-31, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
 still existed but not at the import path the docs use, and 41 of 85 TypeScript blocks did not type-check.
 The full report is [`site/index.html`](site/index.html).
 
@@ -70,7 +70,8 @@ anything Anoma's circuits refuse.
 A circuit is **executed, not proved**: execution succeeds only if every constraint holds, which is what a proof
 would attest, but no proof is produced. With the check built, the stand-in also puts the circuits' output on chain
 (the forwarder call and the encrypted records), so the balances in the demo are read from records Anoma's own code
-wrote. The mapping from the client's request to the circuits' inputs is ours (`verify/src/main.rs`): Anoma's
+wrote. The circuits are not given the spent note's Merkle path, so that the note exists on chain is checked by the
+stand-in only. The mapping from the client's request to the circuits' inputs is ours (`verify/src/main.rs`): Anoma's
 backend does that step in code that is not published.
 
 Needs [Rust](https://rustup.rs) (tested with 1.93) and about 1.2 GB of disk. The first build takes a few minutes.
@@ -91,7 +92,7 @@ on 2026-12-31.
 `examples/client.ts`, `examples/send.ts` and `examples/balance.ts` are adapted from the `examples/balance` app in
 pull request 90 of [`anoma/anoma-app-sdk`](https://github.com/anoma/anoma-app-sdk/pull/90) (Apache-2.0, see
 `LICENSES/`; each file says what changed). New here: `deposit.ts`, `withdraw.ts`, the doc check and its report, the
-stand-in, the CLI and the MCP server. The pull request was still open on 2027-01-01.
+stand-in, the CLI and the MCP server. The pull request was still open on 2026-12-31.
 
 ## Worth knowing about SDK 2.0.1
 
@@ -104,6 +105,15 @@ It does not start under Node unaided: it loads its WebAssembly with `fetch()` on
 1.0.0, 2.0.0 and 2.0.1, and keeps the errors the SDK is responsible for. It is a type check: code that compiles and
 then fails is not found. Errors from fragments are ignored. Doc source is fetched at run time and not committed.
 `.github/workflows/check.yml` repeats the check daily once the repository is hosted.
+
+## Video
+
+On macOS, after `npm run check` and `./verify/build.sh`, this builds the pitch video in `video/` from the real output
+of each command. It needs Google Chrome and ffmpeg.
+
+```bash
+npx tsx scripts/make-video.ts
+```
 
 ## Tests
 

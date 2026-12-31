@@ -85,6 +85,17 @@ describe("Anoma's circuits", { skip: !circuitsBuilt() && "verify/build.sh has no
     assert.throws(() => requireAccepted(report), /refused|balance/);
   });
 
+  // A record on its own, worth nothing, gets past the compliance circuit whatever logic it names.
+  test("refuse a record that names another logic, which compliance alone would not", async () => {
+    const request = s.wire(s.depositParameters);
+    const lone = (request.resources as any[]).filter((item) => item.consumed);
+    lone[0].consumed.resource.quantity = "0";
+    lone[0].consumed.resource.logic_ref = Buffer.alloc(32, 7).toString("base64");
+    const report = await run({ ...request, resources: lone });
+    assert.deepEqual(report.compliance, { ok: true, balanced: true });
+    assert.throws(() => requireAccepted(report), /names another logic/);
+  });
+
   test("refuse someone else's nullifier key", async () => {
     const report = await changed(([input]) => (input.consumed.nullifierKey = Buffer.alloc(32, 7).toString("base64")));
     assert.throws(() => requireAccepted(report), /compliance circuit refused/);

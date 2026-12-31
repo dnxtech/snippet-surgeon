@@ -210,8 +210,13 @@ fn check(input: &Value) -> Result<Value> {
     let mut results = Vec::new();
     for (input, tag) in resources.iter().zip(&tags) {
         let mut result = json!({ "consumed": input.consumed, "tag": hex::encode(tag.as_bytes()) });
-        let checked = logic(input, action_tree_root, &forwarder, &tokens)
-            .and_then(|transfer| execute::<_, LogicInstance>(ANOMAPAY_ERC20_CIRCUIT_ELF, transfer.witness()));
+        // On chain the adapter only takes a proof from the circuit the resource names.
+        let checked = if input.resource.logic_ref == *ANOMAPAY_ERC20_CIRCUIT_ID {
+            logic(input, action_tree_root, &forwarder, &tokens)
+                .and_then(|transfer| execute::<_, LogicInstance>(ANOMAPAY_ERC20_CIRCUIT_ELF, transfer.witness()))
+        } else {
+            Err("the resource names another logic than the transfer circuit".into())
+        };
         match checked {
             Ok(out) => {
                 result["ok"] = json!(true);

@@ -111,7 +111,7 @@ ${details}
 <p>Deposit, private send, withdraw and balance, rewritten for SDK ${esc(report.current)} and checked the same way:
 ${report.examples.map((e) => `<code>${esc(e.file)}</code> <span class="${e.errors ? "bad" : "ok"}">${e.errors ? `${e.errors} errors` : "ok"}</span>`).join(", ")}.
 Swaps and earn are flagged above and not rewritten.</p>
-<p class="sim"><b>Simulated.</b> The replacements have run end to end only on a local fork of BNB Chain with proof checking switched off and a stand-in for Anoma's backend. On 2027-01-01 Anoma's transfer and compliance circuits, the ones the BNB Chain contracts name, accepted what the replacements build for a deposit, a send and a withdrawal. The circuits were executed, not proved. This does not show that a proof was generated or verified on chain, that Anoma's service accepts these requests, or that a payment is private.</p>
+<p class="sim"><b>Simulated.</b> The replacements have run end to end only on a local fork of BNB Chain with proof checking switched off and a stand-in for Anoma's backend. On 2026-12-31 Anoma's transfer and compliance circuits, the ones the BNB Chain contracts name, accepted what the replacements build for a deposit, a send and a withdrawal. The circuits were executed, not proved. This does not show that a proof was generated or verified on chain, that Anoma's service accepts these requests, or that a payment is private.</p>
 
 <h2>Limits of this check</h2>
 <p>It is a type check: it finds code that cannot compile, not code that compiles and then fails. Errors from fragments (undeclared names, local files, other libraries) are not counted.

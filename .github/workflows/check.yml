@@ -1,5 +1,5 @@
 # Re-checks the docs every day and fails when an example that used to compile stops doing so.
-# Not yet run: the repository has not been pushed anywhere.
+# Not yet run on GitHub.
 name: check-docs
 on:
   schedule:
