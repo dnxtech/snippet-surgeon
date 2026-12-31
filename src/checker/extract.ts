@@ -41,7 +41,7 @@ export const blocksOf = (page: string, markdown: string): Block[] => {
       fence = { lang: mark[1]!.toLowerCase().replace("typescript", "ts"), lines: [] };
     } else {
       const title = /^#{1,4}\s+(.+)/.exec(line);
-      if (title) heading = title[1]!.trim().slice(0, 80);
+      if (title) heading = title[1]!.replace(/`/g, "").trim().slice(0, 80);
     }
   }
   return blocks;
