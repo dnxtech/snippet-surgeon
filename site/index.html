@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snippet Surgeon: which AnomaPay examples still compile</title>
+<style>
+:root{color-scheme:light dark;--line:#8884;--bad:#c0362c;--ok:#1a7f4b}
+body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}
+h1{font-size:1.9rem;margin-bottom:0}h2{margin-top:2.5rem}
+.big{font-size:2.6rem;font-weight:700;color:var(--bad);margin:.2rem 0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
+.bad{color:var(--bad);font-weight:600}.ok{color:var(--ok)}
+code{font-size:.85rem;overflow-wrap:anywhere}small,.kind{opacity:.7}
+.count{color:var(--bad);font-weight:700}li{margin:.5rem 0}
+.sim{border:2px dashed var(--bad);padding:.6rem 1rem;border-radius:.4rem}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Snippet Surgeon</h1>
+<p>Checks the code in AnomaPay's SDK docs against the published SDK. An independent project, not affiliated with Anoma or Heliax.</p>
+<p class="big">27 of 51 imported names are gone</p>
+<p>The docs import them from <code>@anomaorg/anoma-app-sdk</code>, and 2.0.1 does not export them.
+4 more are imported from a path that was removed. 41 of 85 TypeScript blocks on 10 pages do not type-check.
+Checked 2026-12-31.</p>
+
+<h2>When each example broke</h2>
+<div class="scroll"><table>
+<tr><th>Docs block</th><th>0.18.1</th><th>1.0.0</th><th>2.0.0</th><th>2.0.1</th></tr>
+<tr><td><b>Imported names gone</b></td><td><b>15</b></td><td><b>27</b></td><td><b>27</b></td><td><b>27</b></td></tr>
+<tr><td><b>Import paths removed</b></td><td><b>1</b></td><td><b>5</b></td><td><b>5</b></td><td><b>5</b></td></tr>
+<tr><td><b>Blocks failing</b></td><td><b>33</b></td><td><b>41</b></td><td><b>41</b></td><td><b>41</b></td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 1<br><small></small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 11<br><small>`addKeys(keypair)`</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 12<br><small>`resources(discoveryPrivateKey, contracts)`</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 14<br><small>`publicNullifiers(logicRef, timestamp?)`</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 15<br><small>`publicNullifiers(logicRef, timestamp?)`</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a> block 18<br><small>Error handling</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 1<br><small>Prefer passkey derivation</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 2<br><small>Initialize once at app startup</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 4<br><small>Catch `ResponseError` from API clients</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 5<br><small>Handle `InsufficientResourcesError`</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 6<br><small>Use `getFirstErrorMessage` in UI error boundaries</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 8<br><small>Refresh resources on a fixed interval</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 10<br><small>Queue load monitoring</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a> block 12<br><small>Retry logic</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 1<br><small>2. Initialize WASM at startup</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 2<br><small>3. Define your configuration</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 3<br><small>4. Key management hook</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 5<br><small>6. Register keys with the Indexer</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 6<br><small>7. Fetch the private balance</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 7<br><small>8. Mint (deposit ERC-20 tokens)</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 8<br><small>9. Send a private transfer</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 9<br><small>10. Burn (withdraw to wallet)</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 10<br><small>11. Poll for transaction confirmation</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a> block 11<br><small>12. Putting it together in a component</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/getting-started">getting-started</a> block 1<br><small>WebAssembly initialization</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/getting-started">getting-started</a> block 6<br><small>4. Persist and restore a keyring</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/key-management">key-management</a> block 6<br><small>From a WebAuthn passkey (recommended for browser apps)</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/key-management">key-management</a> block 12<br><small>Serialization</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 1<br><small>Registering keys with the Indexer</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 2<br><small>Fetching encrypted resources</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 3<br><small>Decrypting resources</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 5<br><small>Annotating with transaction history</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 6<br><small>Putting it all together</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a> block 8<br><small>Resource selection</small></td><td class="bad">fails</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td></tr>
+<tr><td><a href="https://docs.anoma.net/sdk-overview">sdk-overview</a> block 1<br><small>Package exports</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/swaps">swaps</a> block 1<br><small>Fetch a quote</small></td><td class="ok">ok</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 1<br><small>Initialize the builder</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 3<br><small>Sign the Permit2 authorization</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 5<br><small>Transfer (private send)</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 8<br><small>Fee estimation</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 9<br><small>Estimating proof time</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a> block 10<br><small>Transaction lifecycle</small></td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td><td class="bad">fails</td></tr>
+</table></div>
+<p><small>1.0.0 and 2.0.0 declare a preview-build dependency
+(a <code>pkg.pr.new</code> address), so they were checked with the registry release of <code>arm-bindings</code> instead.</small></p>
+
+<h2>Every failing line, SDK 2.0.1</h2>
+<details><summary>sdk-overview <span class="count">5</span></summary><ul><li><b>block 1, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2307: Cannot find module '@anomaorg/anoma-app-sdk/api' or its corresponding type declarations.</code></li>
+<li><b>block 1, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2307: Cannot find module '@anomaorg/anoma-app-sdk/constants' or its corresponding type declarations.</code></li>
+<li><b>block 1, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2307: Cannot find module '@anomaorg/anoma-app-sdk/domain' or its corresponding type declarations.</code></li>
+<li><b>block 1, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2307: Cannot find module '@anomaorg/anoma-app-sdk/lib' or its corresponding type declarations.</code></li>
+<li><b>block 1, line 6</b> <span class="kind">missing from the SDK</span><br><code>TS2307: Cannot find module '@anomaorg/anoma-app-sdk/wasm' or its corresponding type declarations.</code></li></ul></details>
+<details><summary>getting-started <span class="count">3</span></summary><ul><li><b>block 1, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'initWasm'.</code></li>
+<li><b>block 6, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'serializeUserKeyring'.</code></li>
+<li><b>block 6, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'deserializeUserKeyring'.</code></li></ul></details>
+<details><summary>key-management <span class="count">3</span></summary><ul><li><b>block 6, line 4</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 2 arguments, but got 1.</code></li>
+<li><b>block 12, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'serializeUserKeyring'.</code></li>
+<li><b>block 12, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'deserializeUserKeyring'.</code></li></ul></details>
+<details><summary>resources <span class="count">17</span></summary><ul><li><b>block 1, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 1, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 2, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 2, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 3, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'parseIndexerResourceResponse'.</code></li>
+<li><b>block 3, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerResource'.</code></li>
+<li><b>block 5, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'EnvioClient'.</code></li>
+<li><b>block 5, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildTransactionLookup'.</code></li>
+<li><b>block 5, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildAppResources'.</code></li>
+<li><b>block 5, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'.</code></li>
+<li><b>block 6, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 6, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'EnvioClient'.</code></li>
+<li><b>block 6, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'parseIndexerResourceResponse'.</code></li>
+<li><b>block 6, line 6</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildTransactionLookup'.</code></li>
+<li><b>block 6, line 7</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildAppResources'.</code></li>
+<li><b>block 6, line 8</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'.</code></li>
+<li><b>block 6, line 10</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li></ul></details>
+<details><summary>transfers <span class="count">13</span></summary><ul><li><b>block 1, line 3</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1-2 arguments, but got 0.</code></li>
+<li><b>block 3, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2724: '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?</code></li>
+<li><b>block 3, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'signPermit'.</code></li>
+<li><b>block 3, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toDeadline'.</code></li>
+<li><b>block 5, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 5, line 8</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'allSupportedChains'.</code></li>
+<li><b>block 5, line 26</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1-2 arguments, but got 0.</code></li>
+<li><b>block 5, line 27</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 4 arguments, but got 2.</code></li>
+<li><b>block 5, line 37</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1 arguments, but got 2.</code></li>
+<li><b>block 8, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 8, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'SupportedFeeToken'.</code></li>
+<li><b>block 9, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'estimateTransferTimeInSeconds'.</code></li>
+<li><b>block 10, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li></ul></details>
+<details><summary>swaps <span class="count">1</span></summary><ul><li><b>block 1, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li></ul></details>
+
+<details><summary>api-clients <span class="count">9</span></summary><ul><li><b>block 1, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 1, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 1, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'EnvioClient'.</code></li>
+<li><b>block 1, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'FeedbackClient'.</code></li>
+<li><b>block 11, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 12, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 14, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'.</code></li>
+<li><b>block 15, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildTransactionLookup'.</code></li>
+<li><b>block 18, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'ResponseError'.</code></li></ul></details>
+<details><summary>best-practices <span class="count">12</span></summary><ul><li><b>block 1, line 3</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 2 arguments, but got 1.</code></li>
+<li><b>block 2, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'initWasm'.</code></li>
+<li><b>block 4, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'ResponseError'.</code></li>
+<li><b>block 4, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'HttpStatus'.</code></li>
+<li><b>block 5, line 9</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2339: Property 'required' does not exist on type 'InsufficientResourcesError'.</code></li>
+<li><b>block 5, line 9</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2339: Property 'available' does not exist on type 'InsufficientResourcesError'.</code></li>
+<li><b>block 6, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'getFirstErrorMessage'.</code></li>
+<li><b>block 8, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'balanceRefetchIntervalInMs'.</code></li>
+<li><b>block 10, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'isHeavyLoad'.</code></li>
+<li><b>block 10, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'provingGPUs'.</code></li>
+<li><b>block 10, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'estimateTransferTimeInSeconds'.</code></li>
+<li><b>block 12, line 1</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'retryMutationsCount'.</code></li></ul></details>
+<details><summary>build-simple-app <span class="count">30</span></summary><ul><li><b>block 1, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'initWasm'.</code></li>
+<li><b>block 2, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'allSupportedChains'.</code></li>
+<li><b>block 2, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'SupportedChain'.</code></li>
+<li><b>block 3, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'serializeUserKeyring'.</code></li>
+<li><b>block 3, line 6</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'deserializeUserKeyring'.</code></li>
+<li><b>block 3, line 40</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 2 arguments, but got 1.</code></li>
+<li><b>block 5, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 5, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 6, line 3</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'IndexerClient'.</code></li>
+<li><b>block 6, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'EnvioClient'.</code></li>
+<li><b>block 6, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'parseIndexerResourceResponse'.</code></li>
+<li><b>block 6, line 7</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildTransactionLookup'.</code></li>
+<li><b>block 6, line 8</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'buildAppResources'.</code></li>
+<li><b>block 6, line 9</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'.</code></li>
+<li><b>block 6, line 11</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toHex'.</code></li>
+<li><b>block 7, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 7, line 5</b> <span class="kind">missing from the SDK</span><br><code>TS2724: '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?</code></li>
+<li><b>block 7, line 6</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'signPermit'.</code></li>
+<li><b>block 7, line 7</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'toDeadline'.</code></li>
+<li><b>block 7, line 21</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1-2 arguments, but got 0.</code></li>
+<li><b>block 8, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 8, line 27</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1-2 arguments, but got 0.</code></li>
+<li><b>block 8, line 28</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 4 arguments, but got 2.</code></li>
+<li><b>block 8, line 37</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1 arguments, but got 2.</code></li>
+<li><b>block 9, line 4</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 9, line 20</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1-2 arguments, but got 0.</code></li>
+<li><b>block 9, line 21</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 4 arguments, but got 2.</code></li>
+<li><b>block 9, line 30</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2554: Expected 1 arguments, but got 2.</code></li>
+<li><b>block 10, line 2</b> <span class="kind">missing from the SDK</span><br><code>TS2305: Module '&quot;@anomaorg/anoma-app-sdk&quot;' has no exported member 'TransferBackendClient'.</code></li>
+<li><b>block 11, line 19</b> <span class="kind">used in a way the SDK does not allow</span><br><code>TS2739: Type '{ … }' is missing the following properties from type 'TokenRegistry': name, feeEnabled</code></li></ul></details>
+
+<h2>Replacements</h2>
+<p>Deposit, private send, withdraw and balance, rewritten for SDK 2.0.1 and checked the same way:
+<code>balance.ts</code> <span class="ok">ok</span>, <code>client.ts</code> <span class="ok">ok</span>, <code>deposit.ts</code> <span class="ok">ok</span>, <code>keys.ts</code> <span class="ok">ok</span>, <code>send.ts</code> <span class="ok">ok</span>, <code>withdraw.ts</code> <span class="ok">ok</span>.
+Swaps and earn are flagged above and not rewritten.</p>
+<p class="sim"><b>Simulated.</b> The replacements have run end to end only on a local fork of BNB Chain with proof checking switched off and a stand-in for Anoma's backend. That does not show that real proofs would be accepted, that Anoma's service accepts these requests, or that a payment is private.</p>
+
+<h2>Limits of this check</h2>
+<p>It is a type check: it finds code that cannot compile, not code that compiles and then fails. Errors from fragments (undeclared names, local files, other libraries) are not counted.
+3 block(s) could not be parsed and are not counted.</p>
+<p>Gone (2.0.1): <code>EnvioClient, FeedbackClient, HttpStatus, IndexerClient, IndexerResource, ResponseError, SupportedChain, SupportedFeeToken, TRANSFER_LOGIC_VERIFYING_KEY, TransferBackendClient, allSupportedChains, balanceRefetchIntervalInMs, buildAppResources, buildTransactionLookup, deserializeUserKeyring, estimateTransferTimeInSeconds, getFirstErrorMessage, getPermit2Data, initWasm, isHeavyLoad, parseIndexerResourceResponse, provingGPUs, retryMutationsCount, serializeUserKeyring, signPermit, toDeadline, toHex</code></p>
+<p>Moved: <code>NullifierKey, Resource, encodePayAddress, selectTransferResources</code>. Removed paths: <code>@anomaorg/anoma-app-sdk/api, @anomaorg/anoma-app-sdk/constants, @anomaorg/anoma-app-sdk/domain, @anomaorg/anoma-app-sdk/lib, @anomaorg/anoma-app-sdk/wasm</code></p>
+
+<h2>Pages checked</h2>
+<div class="scroll"><table><tr><th>Page</th><th>Blocks</th><th>Fetched</th><th>Code hash</th></tr>
+<tr><td><a href="https://docs.anoma.net/sdk-overview">sdk-overview</a></td><td>1</td><td>2026-12-31T13:47:57Z</td><td><code>0727a4e113da7851</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/getting-started">getting-started</a></td><td>6</td><td>2026-12-31T13:47:57Z</td><td><code>6a2ee8458f3329e6</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/key-management">key-management</a></td><td>12</td><td>2026-12-31T13:47:57Z</td><td><code>6507408ded8a1e0d</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/resources">resources</a></td><td>8</td><td>2026-12-31T13:47:57Z</td><td><code>320955f184c1d67f</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/transfers">transfers</a></td><td>10</td><td>2026-12-31T13:47:57Z</td><td><code>78007dd049466acd</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/swaps">swaps</a></td><td>4</td><td>2026-12-31T13:47:57Z</td><td><code>43414b93e16acfce</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/earn">earn</a></td><td>3</td><td>2026-12-31T13:47:57Z</td><td><code>5952553ddf887a86</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/api-clients">api-clients</a></td><td>18</td><td>2026-12-31T13:47:57Z</td><td><code>04d56d38722e4125</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/best-practices">best-practices</a></td><td>12</td><td>2026-12-31T13:47:57Z</td><td><code>9d6f46087105defa</code></td></tr>
+<tr><td><a href="https://docs.anoma.net/build-simple-app">build-simple-app</a></td><td>11</td><td>2026-12-31T13:47:57Z</td><td><code>68dc2ecedc6d9d74</code></td></tr>
+</table></div>
+</body>
+</html>

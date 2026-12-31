@@ -1,0 +1,3629 @@
+{
+ "generatedAt": "2026-12-31T13:47:59.801Z",
+ "current": "2.0.1",
+ "pages": [
+  {
+   "page": "sdk-overview",
+   "url": "https://docs.anoma.net/sdk-overview",
+   "fetchedAt": "2026-12-31T13:47:57.766Z",
+   "codeHash": "0727a4e113da7851",
+   "blocks": 1
+  },
+  {
+   "page": "getting-started",
+   "url": "https://docs.anoma.net/getting-started",
+   "fetchedAt": "2026-12-31T13:47:57.769Z",
+   "codeHash": "6a2ee8458f3329e6",
+   "blocks": 6
+  },
+  {
+   "page": "key-management",
+   "url": "https://docs.anoma.net/key-management",
+   "fetchedAt": "2026-12-31T13:47:57.774Z",
+   "codeHash": "6507408ded8a1e0d",
+   "blocks": 12
+  },
+  {
+   "page": "resources",
+   "url": "https://docs.anoma.net/resources",
+   "fetchedAt": "2026-12-31T13:47:57.685Z",
+   "codeHash": "320955f184c1d67f",
+   "blocks": 8
+  },
+  {
+   "page": "transfers",
+   "url": "https://docs.anoma.net/transfers",
+   "fetchedAt": "2026-12-31T13:47:57.838Z",
+   "codeHash": "78007dd049466acd",
+   "blocks": 10
+  },
+  {
+   "page": "swaps",
+   "url": "https://docs.anoma.net/swaps",
+   "fetchedAt": "2026-12-31T13:47:57.690Z",
+   "codeHash": "43414b93e16acfce",
+   "blocks": 4
+  },
+  {
+   "page": "earn",
+   "url": "https://docs.anoma.net/earn",
+   "fetchedAt": "2026-12-31T13:47:57.692Z",
+   "codeHash": "5952553ddf887a86",
+   "blocks": 3
+  },
+  {
+   "page": "api-clients",
+   "url": "https://docs.anoma.net/api-clients",
+   "fetchedAt": "2026-12-31T13:47:57.771Z",
+   "codeHash": "04d56d38722e4125",
+   "blocks": 18
+  },
+  {
+   "page": "best-practices",
+   "url": "https://docs.anoma.net/best-practices",
+   "fetchedAt": "2026-12-31T13:47:57.836Z",
+   "codeHash": "9d6f46087105defa",
+   "blocks": 12
+  },
+  {
+   "page": "build-simple-app",
+   "url": "https://docs.anoma.net/build-simple-app",
+   "fetchedAt": "2026-12-31T13:47:57.880Z",
+   "codeHash": "68dc2ecedc6d9d74",
+   "blocks": 11
+  }
+ ],
+ "results": [
+  {
+   "version": "0.18.1",
+   "problems": [
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk/constants\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/wasm' or its corresponding type declarations."
+    },
+    {
+     "page": "getting-started",
+     "block": 1,
+     "heading": "WebAssembly initialization",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 6,
+     "heading": "From a WebAuthn passkey (recommended for browser apps)",
+     "line": 4,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 14,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'parseIndexerResourceResponse'. Did you mean 'IndexerResourcesResponse'?"
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 26,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2345,
+     "reason": "Argument of type 'TransactionLookup' is not assignable to parameter of type 'ResourceWithNullifier[]'.   Type 'TransactionLookup' is missing the following properties from type 'ResourceWithNullifier[]': length, pop, push"
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'parseIndexerResourceResponse'. Did you mean 'IndexerResourcesResponse'?"
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 22,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 39,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2345,
+     "reason": "Argument of type 'ResourceWithDetails[]' is not assignable to parameter of type 'SupportedChainConfig[]'.   Type 'ResourceWithDetails' is not assignable to type 'SupportedChainConfig'.     Type 'ResourceWithDetails' is m"
+    },
+    {
+     "page": "resources",
+     "block": 8,
+     "heading": "Resource selection",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'getResourcesForToken'."
+    },
+    {
+     "page": "transfers",
+     "block": 1,
+     "heading": "Initialize the builder",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 23,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2345,
+     "reason": "Argument of type '{ … }' is not assignable to parameter of type 'Permit2Props'.   Types of property 'permit2Address' are incompatible.     Type 'string' is not assignable to type '`0x${string}`'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 26,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 45,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedFeeToken'."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 6,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "transfers",
+     "block": 9,
+     "heading": "Estimating proof time",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "transfers",
+     "block": 10,
+     "heading": "Transaction lifecycle",
+     "line": 8,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'transactionStatus' does not exist on type 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 14,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "best-practices",
+     "block": 1,
+     "heading": "Prefer passkey derivation",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "best-practices",
+     "block": 2,
+     "heading": "Initialize once at app startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'required' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'available' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 8,
+     "heading": "Refresh resources on a fixed interval",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'balanceRefetchIntervalInMs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'isHeavyLoad'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'provingGPUs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "best-practices",
+     "block": 12,
+     "heading": "Retry logic",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'retryMutationsCount'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 1,
+     "heading": "2. Initialize WASM at startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedChain'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 40,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'parseIndexerResourceResponse'. Did you mean 'IndexerResourcesResponse'?"
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 9,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 25,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 42,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2345,
+     "reason": "Argument of type 'ResourceWithDetails[]' is not assignable to parameter of type 'SupportedChainConfig[]'.   Type 'ResourceWithDetails' is not assignable to type 'SupportedChainConfig'.     Type 'ResourceWithDetails' is m"
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 58,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 28,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 44,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 20,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 30,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 10,
+     "heading": "11. Poll for transaction confirmation",
+     "line": 11,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'transactionStatus' does not exist on type 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 11,
+     "heading": "12. Putting it together in a component",
+     "line": 19,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2739,
+     "reason": "Type '{ … }' is missing the following properties from type 'TokenRegistry': name, feeEnabled"
+    }
+   ],
+   "importedNames": [
+    "AppResource",
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "InsufficientResourcesError",
+    "NullifierKey",
+    "Parameters",
+    "ParametersDraftResolver",
+    "PayloadBuilder",
+    "Resource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "SwapResolver",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TokenRegistry",
+    "TransferBackendClient",
+    "TransferBuilder",
+    "UserKeyring",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildSwapCalls",
+    "buildTransactionLookup",
+    "createUserKeyring",
+    "createUserKeyringFromIkm",
+    "createUserKeyringFromPasskey",
+    "decodePayAddress",
+    "deserializeUserKeyring",
+    "encodePayAddress",
+    "estimateTransferTimeInSeconds",
+    "extractUserPublicKeys",
+    "formatTokenAmount",
+    "getFirstErrorMessage",
+    "getPayAddressFromKeyring",
+    "getPermit2Data",
+    "getResourcesForToken",
+    "initWasm",
+    "isHeavyLoad",
+    "isValidPayAddress",
+    "parseIndexerResourceResponse",
+    "pickNonEphemeralResources",
+    "provingGPUs",
+    "retryMutationsCount",
+    "selectTransferResources",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "missingNames": [
+    "EnvioClient",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "deserializeUserKeyring",
+    "estimateTransferTimeInSeconds",
+    "getResourcesForToken",
+    "initWasm",
+    "isHeavyLoad",
+    "parseIndexerResourceResponse",
+    "provingGPUs",
+    "retryMutationsCount",
+    "serializeUserKeyring"
+   ],
+   "movedNames": [
+    "NullifierKey",
+    "Resource"
+   ],
+   "removedPaths": [
+    "@anomaorg/anoma-app-sdk/wasm"
+   ],
+   "unparsed": [
+    {
+     "page": "getting-started",
+     "block": 3
+    },
+    {
+     "page": "key-management",
+     "block": 4
+    },
+    {
+     "page": "key-management",
+     "block": 5
+    }
+   ]
+  },
+  {
+   "version": "1.0.0",
+   "problems": [
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/api' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/constants' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/domain' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/lib' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/wasm' or its corresponding type declarations."
+    },
+    {
+     "page": "getting-started",
+     "block": 1,
+     "heading": "WebAssembly initialization",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 6,
+     "heading": "From a WebAuthn passkey (recommended for browser apps)",
+     "line": 4,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerResource'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 10,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "transfers",
+     "block": 1,
+     "heading": "Initialize the builder",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 26,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedFeeToken'."
+    },
+    {
+     "page": "transfers",
+     "block": 9,
+     "heading": "Estimating proof time",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "transfers",
+     "block": 10,
+     "heading": "Transaction lifecycle",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "swaps",
+     "block": 1,
+     "heading": "Fetch a quote",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'FeedbackClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 11,
+     "heading": "`addKeys(keypair)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 12,
+     "heading": "`resources(discoveryPrivateKey, contracts)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 14,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "api-clients",
+     "block": 15,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "api-clients",
+     "block": 18,
+     "heading": "Error handling",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 1,
+     "heading": "Prefer passkey derivation",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "best-practices",
+     "block": 2,
+     "heading": "Initialize once at app startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'HttpStatus'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'required' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'available' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 6,
+     "heading": "Use `getFirstErrorMessage` in UI error boundaries",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'getFirstErrorMessage'."
+    },
+    {
+     "page": "best-practices",
+     "block": 8,
+     "heading": "Refresh resources on a fixed interval",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'balanceRefetchIntervalInMs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'isHeavyLoad'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'provingGPUs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "best-practices",
+     "block": 12,
+     "heading": "Retry logic",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'retryMutationsCount'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 1,
+     "heading": "2. Initialize WASM at startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedChain'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 40,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 9,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 11,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 28,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 20,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2-3 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 30,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 10,
+     "heading": "11. Poll for transaction confirmation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 11,
+     "heading": "12. Putting it together in a component",
+     "line": 19,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2739,
+     "reason": "Type '{ … }' is missing the following properties from type 'TokenRegistry': name, feeEnabled"
+    }
+   ],
+   "importedNames": [
+    "AppResource",
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "InsufficientResourcesError",
+    "NullifierKey",
+    "Parameters",
+    "ParametersDraftResolver",
+    "PayloadBuilder",
+    "Resource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "SwapResolver",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TokenRegistry",
+    "TransferBackendClient",
+    "TransferBuilder",
+    "UserKeyring",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildSwapCalls",
+    "buildTransactionLookup",
+    "createUserKeyring",
+    "createUserKeyringFromIkm",
+    "createUserKeyringFromPasskey",
+    "decodePayAddress",
+    "deserializeUserKeyring",
+    "encodePayAddress",
+    "estimateTransferTimeInSeconds",
+    "extractUserPublicKeys",
+    "formatTokenAmount",
+    "getFirstErrorMessage",
+    "getPayAddressFromKeyring",
+    "getPermit2Data",
+    "getResourcesForToken",
+    "initWasm",
+    "isHeavyLoad",
+    "isValidPayAddress",
+    "parseIndexerResourceResponse",
+    "pickNonEphemeralResources",
+    "provingGPUs",
+    "retryMutationsCount",
+    "selectTransferResources",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "missingNames": [
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TransferBackendClient",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildTransactionLookup",
+    "deserializeUserKeyring",
+    "estimateTransferTimeInSeconds",
+    "getFirstErrorMessage",
+    "getPermit2Data",
+    "initWasm",
+    "isHeavyLoad",
+    "parseIndexerResourceResponse",
+    "provingGPUs",
+    "retryMutationsCount",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "movedNames": [
+    "NullifierKey",
+    "Resource",
+    "encodePayAddress",
+    "selectTransferResources"
+   ],
+   "removedPaths": [
+    "@anomaorg/anoma-app-sdk/api",
+    "@anomaorg/anoma-app-sdk/constants",
+    "@anomaorg/anoma-app-sdk/domain",
+    "@anomaorg/anoma-app-sdk/lib",
+    "@anomaorg/anoma-app-sdk/wasm"
+   ],
+   "unparsed": [
+    {
+     "page": "getting-started",
+     "block": 3
+    },
+    {
+     "page": "key-management",
+     "block": 4
+    },
+    {
+     "page": "key-management",
+     "block": 5
+    }
+   ]
+  },
+  {
+   "version": "2.0.0",
+   "problems": [
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/api' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/constants' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/domain' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/lib' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/wasm' or its corresponding type declarations."
+    },
+    {
+     "page": "getting-started",
+     "block": 1,
+     "heading": "WebAssembly initialization",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 6,
+     "heading": "From a WebAuthn passkey (recommended for browser apps)",
+     "line": 4,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerResource'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 10,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "transfers",
+     "block": 1,
+     "heading": "Initialize the builder",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 26,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedFeeToken'."
+    },
+    {
+     "page": "transfers",
+     "block": 9,
+     "heading": "Estimating proof time",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "transfers",
+     "block": 10,
+     "heading": "Transaction lifecycle",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "swaps",
+     "block": 1,
+     "heading": "Fetch a quote",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'FeedbackClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 11,
+     "heading": "`addKeys(keypair)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 12,
+     "heading": "`resources(discoveryPrivateKey, contracts)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 14,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "api-clients",
+     "block": 15,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "api-clients",
+     "block": 18,
+     "heading": "Error handling",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 1,
+     "heading": "Prefer passkey derivation",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "best-practices",
+     "block": 2,
+     "heading": "Initialize once at app startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'HttpStatus'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'required' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'available' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 6,
+     "heading": "Use `getFirstErrorMessage` in UI error boundaries",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'getFirstErrorMessage'."
+    },
+    {
+     "page": "best-practices",
+     "block": 8,
+     "heading": "Refresh resources on a fixed interval",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'balanceRefetchIntervalInMs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'isHeavyLoad'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'provingGPUs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "best-practices",
+     "block": 12,
+     "heading": "Retry logic",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'retryMutationsCount'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 1,
+     "heading": "2. Initialize WASM at startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedChain'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 40,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 9,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 11,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 28,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 20,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 30,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 10,
+     "heading": "11. Poll for transaction confirmation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 11,
+     "heading": "12. Putting it together in a component",
+     "line": 19,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2739,
+     "reason": "Type '{ … }' is missing the following properties from type 'TokenRegistry': name, feeEnabled"
+    }
+   ],
+   "importedNames": [
+    "AppResource",
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "InsufficientResourcesError",
+    "NullifierKey",
+    "Parameters",
+    "ParametersDraftResolver",
+    "PayloadBuilder",
+    "Resource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "SwapResolver",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TokenRegistry",
+    "TransferBackendClient",
+    "TransferBuilder",
+    "UserKeyring",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildSwapCalls",
+    "buildTransactionLookup",
+    "createUserKeyring",
+    "createUserKeyringFromIkm",
+    "createUserKeyringFromPasskey",
+    "decodePayAddress",
+    "deserializeUserKeyring",
+    "encodePayAddress",
+    "estimateTransferTimeInSeconds",
+    "extractUserPublicKeys",
+    "formatTokenAmount",
+    "getFirstErrorMessage",
+    "getPayAddressFromKeyring",
+    "getPermit2Data",
+    "getResourcesForToken",
+    "initWasm",
+    "isHeavyLoad",
+    "isValidPayAddress",
+    "parseIndexerResourceResponse",
+    "pickNonEphemeralResources",
+    "provingGPUs",
+    "retryMutationsCount",
+    "selectTransferResources",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "missingNames": [
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TransferBackendClient",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildTransactionLookup",
+    "deserializeUserKeyring",
+    "estimateTransferTimeInSeconds",
+    "getFirstErrorMessage",
+    "getPermit2Data",
+    "initWasm",
+    "isHeavyLoad",
+    "parseIndexerResourceResponse",
+    "provingGPUs",
+    "retryMutationsCount",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "movedNames": [
+    "NullifierKey",
+    "Resource",
+    "encodePayAddress",
+    "selectTransferResources"
+   ],
+   "removedPaths": [
+    "@anomaorg/anoma-app-sdk/api",
+    "@anomaorg/anoma-app-sdk/constants",
+    "@anomaorg/anoma-app-sdk/domain",
+    "@anomaorg/anoma-app-sdk/lib",
+    "@anomaorg/anoma-app-sdk/wasm"
+   ],
+   "unparsed": [
+    {
+     "page": "getting-started",
+     "block": 3
+    },
+    {
+     "page": "key-management",
+     "block": 4
+    },
+    {
+     "page": "key-management",
+     "block": 5
+    }
+   ]
+  },
+  {
+   "version": "2.0.1",
+   "problems": [
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/api' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/constants' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/domain' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/lib' or its corresponding type declarations."
+    },
+    {
+     "page": "sdk-overview",
+     "block": 1,
+     "heading": "Package exports",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2307,
+     "reason": "Cannot find module '@anomaorg/anoma-app-sdk/wasm' or its corresponding type declarations."
+    },
+    {
+     "page": "getting-started",
+     "block": 1,
+     "heading": "WebAssembly initialization",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "getting-started",
+     "block": 6,
+     "heading": "4. Persist and restore a keyring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 6,
+     "heading": "From a WebAuthn passkey (recommended for browser apps)",
+     "line": 4,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "key-management",
+     "block": 12,
+     "heading": "Serialization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 1,
+     "heading": "Registering keys with the Indexer",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 2,
+     "heading": "Fetching encrypted resources",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 3,
+     "heading": "Decrypting resources",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerResource'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 5,
+     "heading": "Annotating with transaction history",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "resources",
+     "block": 6,
+     "heading": "Putting it all together",
+     "line": 10,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "transfers",
+     "block": 1,
+     "heading": "Initialize the builder",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "transfers",
+     "block": 3,
+     "heading": "Sign the Permit2 authorization",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 26,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 5,
+     "heading": "Transfer (private send)",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "transfers",
+     "block": 8,
+     "heading": "Fee estimation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedFeeToken'."
+    },
+    {
+     "page": "transfers",
+     "block": 9,
+     "heading": "Estimating proof time",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "transfers",
+     "block": 10,
+     "heading": "Transaction lifecycle",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "swaps",
+     "block": 1,
+     "heading": "Fetch a quote",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 1,
+     "heading": "",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'FeedbackClient'."
+    },
+    {
+     "page": "api-clients",
+     "block": 11,
+     "heading": "`addKeys(keypair)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 12,
+     "heading": "`resources(discoveryPrivateKey, contracts)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "api-clients",
+     "block": 14,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "api-clients",
+     "block": 15,
+     "heading": "`publicNullifiers(logicRef, timestamp?)`",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "api-clients",
+     "block": 18,
+     "heading": "Error handling",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 1,
+     "heading": "Prefer passkey derivation",
+     "line": 3,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "best-practices",
+     "block": 2,
+     "heading": "Initialize once at app startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'ResponseError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 4,
+     "heading": "Catch `ResponseError` from API clients",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'HttpStatus'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'required' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 5,
+     "heading": "Handle `InsufficientResourcesError`",
+     "line": 9,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2339,
+     "reason": "Property 'available' does not exist on type 'InsufficientResourcesError'."
+    },
+    {
+     "page": "best-practices",
+     "block": 6,
+     "heading": "Use `getFirstErrorMessage` in UI error boundaries",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'getFirstErrorMessage'."
+    },
+    {
+     "page": "best-practices",
+     "block": 8,
+     "heading": "Refresh resources on a fixed interval",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'balanceRefetchIntervalInMs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'isHeavyLoad'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'provingGPUs'."
+    },
+    {
+     "page": "best-practices",
+     "block": 10,
+     "heading": "Queue load monitoring",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'estimateTransferTimeInSeconds'."
+    },
+    {
+     "page": "best-practices",
+     "block": 12,
+     "heading": "Retry logic",
+     "line": 1,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'retryMutationsCount'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 1,
+     "heading": "2. Initialize WASM at startup",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'initWasm'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'allSupportedChains'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 2,
+     "heading": "3. Define your configuration",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'SupportedChain'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'serializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'deserializeUserKeyring'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 3,
+     "heading": "4. Key management hook",
+     "line": 40,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 2 arguments, but got 1."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 5,
+     "heading": "6. Register keys with the Indexer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 3,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'IndexerClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'EnvioClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'parseIndexerResourceResponse'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildTransactionLookup'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 8,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'buildAppResources'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 9,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TRANSFER_LOGIC_VERIFYING_KEY'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 6,
+     "heading": "7. Fetch the private balance",
+     "line": 11,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toHex'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 5,
+     "kind": "missing from the SDK",
+     "code": 2724,
+     "reason": "'\"@anomaorg/anoma-app-sdk\"' has no exported member named 'getPermit2Data'. Did you mean 'Permit2Data'?"
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 6,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'signPermit'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 7,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'toDeadline'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 7,
+     "heading": "8. Mint (deposit ERC-20 tokens)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 27,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 28,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 8,
+     "heading": "9. Send a private transfer",
+     "line": 37,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 4,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 20,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1-2 arguments, but got 0."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 21,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 4 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 9,
+     "heading": "10. Burn (withdraw to wallet)",
+     "line": 30,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2554,
+     "reason": "Expected 1 arguments, but got 2."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 10,
+     "heading": "11. Poll for transaction confirmation",
+     "line": 2,
+     "kind": "missing from the SDK",
+     "code": 2305,
+     "reason": "Module '\"@anomaorg/anoma-app-sdk\"' has no exported member 'TransferBackendClient'."
+    },
+    {
+     "page": "build-simple-app",
+     "block": 11,
+     "heading": "12. Putting it together in a component",
+     "line": 19,
+     "kind": "used in a way the SDK does not allow",
+     "code": 2739,
+     "reason": "Type '{ … }' is missing the following properties from type 'TokenRegistry': name, feeEnabled"
+    }
+   ],
+   "importedNames": [
+    "AppResource",
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "InsufficientResourcesError",
+    "NullifierKey",
+    "Parameters",
+    "ParametersDraftResolver",
+    "PayloadBuilder",
+    "Resource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "SwapResolver",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TokenRegistry",
+    "TransferBackendClient",
+    "TransferBuilder",
+    "UserKeyring",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildSwapCalls",
+    "buildTransactionLookup",
+    "createUserKeyring",
+    "createUserKeyringFromIkm",
+    "createUserKeyringFromPasskey",
+    "decodePayAddress",
+    "deserializeUserKeyring",
+    "encodePayAddress",
+    "estimateTransferTimeInSeconds",
+    "extractUserPublicKeys",
+    "formatTokenAmount",
+    "getFirstErrorMessage",
+    "getPayAddressFromKeyring",
+    "getPermit2Data",
+    "getResourcesForToken",
+    "initWasm",
+    "isHeavyLoad",
+    "isValidPayAddress",
+    "parseIndexerResourceResponse",
+    "pickNonEphemeralResources",
+    "provingGPUs",
+    "retryMutationsCount",
+    "selectTransferResources",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "missingNames": [
+    "EnvioClient",
+    "FeedbackClient",
+    "HttpStatus",
+    "IndexerClient",
+    "IndexerResource",
+    "ResponseError",
+    "SupportedChain",
+    "SupportedFeeToken",
+    "TRANSFER_LOGIC_VERIFYING_KEY",
+    "TransferBackendClient",
+    "allSupportedChains",
+    "balanceRefetchIntervalInMs",
+    "buildAppResources",
+    "buildTransactionLookup",
+    "deserializeUserKeyring",
+    "estimateTransferTimeInSeconds",
+    "getFirstErrorMessage",
+    "getPermit2Data",
+    "initWasm",
+    "isHeavyLoad",
+    "parseIndexerResourceResponse",
+    "provingGPUs",
+    "retryMutationsCount",
+    "serializeUserKeyring",
+    "signPermit",
+    "toDeadline",
+    "toHex"
+   ],
+   "movedNames": [
+    "NullifierKey",
+    "Resource",
+    "encodePayAddress",
+    "selectTransferResources"
+   ],
+   "removedPaths": [
+    "@anomaorg/anoma-app-sdk/api",
+    "@anomaorg/anoma-app-sdk/constants",
+    "@anomaorg/anoma-app-sdk/domain",
+    "@anomaorg/anoma-app-sdk/lib",
+    "@anomaorg/anoma-app-sdk/wasm"
+   ],
+   "unparsed": [
+    {
+     "page": "getting-started",
+     "block": 3
+    },
+    {
+     "page": "key-management",
+     "block": 4
+    },
+    {
+     "page": "key-management",
+     "block": 5
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "file": "balance.ts",
+   "errors": 0
+  },
+  {
+   "file": "client.ts",
+   "errors": 0
+  },
+  {
+   "file": "deposit.ts",
+   "errors": 0
+  },
+  {
+   "file": "keys.ts",
+   "errors": 0
+  },
+  {
+   "file": "send.ts",
+   "errors": 0
+  },
+  {
+   "file": "withdraw.ts",
+   "errors": 0
+  }
+ ]
+}
