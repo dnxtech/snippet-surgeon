@@ -3,8 +3,8 @@
 Finds the AnomaPay SDK doc examples that no longer compile, and gives developers and coding agents replacements
 that do. An independent hackathon project, not affiliated with Anoma or Heliax.
 
-On 2026-12-31, **27 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 4 more
-were imported from removed paths, and 41 of 85 TypeScript blocks did not type-check.
+On 2026-12-31, **26 of the 51 names** the SDK docs import were gone from `@anomaorg/anoma-app-sdk` 2.0.1, 5 more
+still existed but not at the import path the docs use, and 41 of 85 TypeScript blocks did not type-check.
 The full report is [`site/index.html`](site/index.html).
 
 ## Use it
@@ -22,7 +22,7 @@ npm run check
 ```
 
 Put the working files for a flow (`deposit`, `send`, `withdraw`, `balance`, `keys`) into your project. Existing
-files are never overwritten.
+files are never overwritten. The files import each other with `.js` paths, which bundlers and TypeScript resolve.
 
 ```bash
 node bin/snippet-surgeon.mjs swap send --dir ./my-app/anomapay
@@ -57,8 +57,17 @@ replaced, so every proof is accepted. A stand-in in `src/standin/` plays Anoma's
 With proofs off the contracts alone would accept a withdrawal backed by nothing. The stand-in therefore re-checks
 signature, ownership, amounts and that a spent note exists. That is our own code, **not Anoma's circuits**.
 
-The request formats come from Anoma's example in pull request 90 of `anoma/anoma-app-sdk` and from the SDK's own
-types. Nobody has run these files against Anoma's service: it needs real funds, or staging credentials from Heliax.
+Nobody has run these files against Anoma's service: it needs real funds, or staging credentials from Heliax. Its
+production URLs, as named in Anoma's pull request 90, are `https://pay.v2.prod.heliax.app` and
+`https://galileo.v2.prod.heliax.app`; they are mainnet. The hosts the docs name under `anoma.money` did not answer
+on 2026-12-31.
+
+## What is adapted and what is new
+
+`examples/client.ts`, `examples/send.ts` and `examples/balance.ts` are adapted from the `examples/balance` app in
+pull request 90 of [`anoma/anoma-app-sdk`](https://github.com/anoma/anoma-app-sdk/pull/90) (Apache-2.0, see
+`LICENSES/`; each file says what changed). New here: `deposit.ts`, `withdraw.ts`, the doc check and its report, the
+stand-in, the CLI and the MCP server. The pull request was still open on 2026-12-31.
 
 ## Worth knowing about SDK 2.0.1
 
@@ -84,4 +93,4 @@ npm run test:e2e
 
 The second needs Foundry and a BSC RPC to read from (`FORK_URL`, default a public one).
 
-MIT licence.
+MIT licence, except the three adapted files, which are Apache-2.0.

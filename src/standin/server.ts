@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { bigIntReplacer, fromHex } from "@anomaorg/anoma-app-sdk/primitives";
 import { calculateValueRefFromAuth, AuthorityVerifyingKey, initSdk } from "@anomaorg/anoma-app-sdk";
-import { createWalletClient, type Address, type Hex } from "viem";
+import { BaseError, ContractFunctionRevertedError, createWalletClient, type Address, type Hex } from "viem";
 import { bsc } from "viem/chains";
 import { checkParameters, Rejected, type Checked, type WireParameters } from "./checks.ts";
 import { ADAPTER, type Fork } from "./fork.ts";
@@ -27,6 +27,15 @@ type Configuration = {
     feeAuthorityPk: string;
     feeEncryptionPk: string;
   }[];
+};
+
+/** The adapter's own error name when it was the contract that refused. */
+const reasonOf = (error: unknown) => {
+  if (error instanceof BaseError) {
+    const revert = error.walk((e) => e instanceof ContractFunctionRevertedError);
+    if (revert instanceof ContractFunctionRevertedError && revert.data) return `the adapter refused: ${revert.data.errorName}`;
+  }
+  return error instanceof Error ? error.message.split("\n")[0]! : String(error);
 };
 
 type Request_ = { requestId: string; status: "completed" | "failed"; transactionHash?: Hex; error?: string };
@@ -135,7 +144,7 @@ export const startStandIn = async (fork: Fork) => {
       try {
         requests.set(requestId, { requestId, status: "completed", transactionHash: await run });
       } catch (error) {
-        const message = error instanceof Error ? error.message.split("\n")[0]! : String(error);
+        const message = reasonOf(error);
         requests.set(requestId, { requestId, status: "failed", error: message });
       }
       return [200, { requestId }];

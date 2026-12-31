@@ -56,8 +56,19 @@ export const startFork = async (forkUrl = process.env.FORK_URL ?? "https://bsc-r
   child.stderr.on("data", (chunk) => (errors = (errors + chunk).slice(-2000)));
   let failed: Error | undefined;
   child.on("error", (error) => (failed = error));
-  const stop = () => void child.kill();
+  const signals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
+  const stop = () => {
+    child.kill();
+    process.off("exit", stop);
+    for (const signal of signals) process.off(signal, onSignal);
+  };
+  // `exit` handlers do not run when a signal ends the process: stop anvil, then die as asked.
+  const onSignal = (signal: NodeJS.Signals) => {
+    stop();
+    process.kill(process.pid, signal);
+  };
   process.once("exit", stop);
+  for (const signal of signals) process.once(signal, onSignal);
 
   const rpcUrl = `http://127.0.0.1:${port}`;
   const transport = http(rpcUrl, { timeout: 60_000 });

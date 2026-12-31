@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from examples/balance/src/transfer.ts in pull request 90 of anoma/anoma-app-sdk.
+// Changed here: any receiver type, so that withdrawals share it.
 /**
  * Private send, and the shared transfer step used by withdraw.
  * The docs' `new ParametersDraftResolver(builder, keyring)` no longer exists in this
@@ -16,7 +19,7 @@ import {
   type TokenRegistry,
   type UserKeyring,
 } from "@anomaorg/anoma-app-sdk";
-import { estimateFee, submit, type Endpoints } from "./client.ts";
+import { estimateFee, submit, type Endpoints } from "./client.js";
 
 export const transfer = async (
   endpoints: Endpoints,

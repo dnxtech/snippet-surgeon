@@ -8,7 +8,7 @@
 import { randomBytes, TransferBuilder, type SupportedChainConfig, type UserKeyring } from "@anomaorg/anoma-app-sdk";
 import { toBase64 } from "@anomaorg/anoma-app-sdk/primitives";
 import { hexToBytes, toHex, type Address, type LocalAccount } from "viem";
-import { submit, type Endpoints } from "./client.ts";
+import { submit, type Endpoints } from "./client.js";
 
 export const PERMIT2_ADDRESS: Address = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
 

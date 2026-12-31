@@ -89,10 +89,11 @@ code{font-size:.85rem;overflow-wrap:anywhere}small,.kind{opacity:.7}
 <p>Checks the code in AnomaPay's SDK docs against the published SDK. An independent project, not affiliated with Anoma or Heliax.</p>
 <p class="big">${now.missingNames.length} of ${now.importedNames.length} imported names are gone</p>
 <p>The docs import them from <code>@anomaorg/anoma-app-sdk</code>, and ${esc(report.current)} does not export them.
-${now.movedNames.length} more are imported from a path that was removed. ${failingBlocks(now).size} of ${totalBlocks} TypeScript blocks on ${report.pages.length} pages do not type-check.
+${now.movedNames.length} more still exist, but not at the import path the docs use. ${failingBlocks(now).size} of ${totalBlocks} TypeScript blocks on ${report.pages.length} pages do not type-check.
 Checked ${esc(report.generatedAt.slice(0, 10))}.</p>
 
-<h2>When each example broke</h2>
+<h2>What fails on which release</h2>
+<p>${failingBlocks(report.results[0]!).size} blocks already fail on ${esc(report.results[0]!.version)}, the oldest release checked. 1.1.0 and 1.2.0 were not checked.</p>
 <div class="scroll"><table>
 <tr><th>Docs block</th>${report.results.map((r) => `<th>${esc(r.version)}</th>`).join("")}</tr>
 <tr><td><b>Imported names gone</b></td>${report.results.map((r) => `<td><b>${r.missingNames.length}</b></td>`).join("")}</tr>
@@ -116,7 +117,8 @@ Swaps and earn are flagged above and not rewritten.</p>
 <p>It is a type check: it finds code that cannot compile, not code that compiles and then fails. Errors from fragments (undeclared names, local files, other libraries) are not counted.
 ${now.unparsed.length} block(s) could not be parsed and are not counted.</p>
 <p>Gone (${esc(report.current)}): <code>${esc(now.missingNames.join(", "))}</code></p>
-<p>Moved: <code>${esc(now.movedNames.join(", "))}</code>. Removed paths: <code>${esc(now.removedPaths.join(", "))}</code></p>
+<p>Elsewhere now: ${now.movedNames.map((n) => `<code>${esc(n)}</code> in <code>${esc(now.movedTo[n]!)}</code>`).join(", ")}.
+Import paths that no longer exist: <code>${esc(now.removedPaths.join(", "))}</code></p>
 
 <h2>Pages checked</h2>
 <div class="scroll"><table><tr><th>Page</th><th>Blocks</th><th>Fetched</th><th>Code hash</th></tr>

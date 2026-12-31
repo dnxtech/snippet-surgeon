@@ -12,6 +12,7 @@ const SDK = "@anomaorg/anoma-app-sdk";
 const snippets = {
   gone: `import { TransferBackendClient } from "${SDK}";\nnew TransferBackendClient("x").transfer({});`,
   moved: `import { encodePayAddress } from "${SDK}/lib";\nencodePayAddress;`,
+  elsewhere: `import { toHex } from "${SDK}";\ntoHex;`,
   arity: `import { TransferBuilder } from "${SDK}";\nconst builder = await TransferBuilder.init();`,
   fragment: `import { TransferBuilder } from "${SDK}";\nimport { config } from "../config";\nimport { useState } from "react";\nconst builder = await TransferBuilder.init(config.key);\nsomethingUndeclared(balance, useState);`,
   unparsed: `const parameters = { ... };`,
@@ -41,6 +42,11 @@ test("a name the SDK no longer has is gone", () => {
 test("a name imported from a removed path is moved, not gone", () => {
   assert.deepEqual([results.moved!.missing, results.moved!.moved], [[], ["encodePayAddress"]]);
   assert.deepEqual(results.moved!.removed, [`${SDK}/lib`]);
+});
+
+test("a name exported only by another entry point is moved, and the entry point is named", () => {
+  assert.deepEqual(results.elsewhere!.missing, []);
+  assert.deepEqual(results.elsewhere!.movedTo, { toHex: `${SDK}/primitives` });
 });
 
 test("a call the SDK does not allow is reported", () => {

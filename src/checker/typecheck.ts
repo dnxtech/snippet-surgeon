@@ -4,8 +4,8 @@
  * files and other libraries are not counted against the docs.
  */
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -40,8 +40,10 @@ export type Result = {
   importedNames: string[];
   /** Of those, names this version exports nowhere. */
   missingNames: string[];
-  /** Names still exported, but imported by the docs from a path this version no longer has. */
+  /** Names still exported, but from another entry point than the one the docs import them from. */
   movedNames: string[];
+  /** For each moved name, an entry point that does export it. */
+  movedTo: Record<string, string>;
   removedPaths: string[];
   unparsed: { page: string; block: number }[];
 };
@@ -120,6 +122,33 @@ const blamesSdk = (file: ts.SourceFile, position: number, checker: ts.TypeChecke
   return false;
 };
 
+/** The declaration file behind each entry in the `exports` map of the SDK that `from` resolves to. */
+const entryFiles = (from: string): [string, string][] => {
+  const root = ts.resolveModuleName(SDK, from, OPTIONS, ts.sys).resolvedModule?.resolvedFileName;
+  const at = root?.lastIndexOf(`/node_modules/${SDK}/`) ?? -1;
+  if (!root || at < 0) return [];
+  const manifest = JSON.parse(readFileSync(`${root.slice(0, at)}/node_modules/${SDK}/package.json`, "utf8"));
+  return Object.keys(manifest.exports ?? { ".": null }).flatMap((key): [string, string][] => {
+    if (key.endsWith(".json")) return [];
+    const specifier = SDK + key.slice(1);
+    const file = ts.resolveModuleName(specifier, from, OPTIONS, ts.sys).resolvedModule?.resolvedFileName;
+    return file ? [[specifier, file]] : [];
+  });
+};
+
+/** Which entry point exports each name. */
+const exportedBy = (entries: [string, string][], program: ts.Program, checker: ts.TypeChecker) => {
+  const found = new Map<string, string>();
+  for (const [specifier, file] of entries) {
+    const source = program.getSourceFile(file);
+    const module = source && checker.getSymbolAtLocation(source);
+    for (const symbol of module ? checker.getExportsOfModule(module) : []) {
+      if (!found.has(symbol.name)) found.set(symbol.name, specifier);
+    }
+  }
+  return found;
+};
+
 const tidy = (diagnostic: ts.Diagnostic) => {
   const text = ts.flattenDiagnosticMessageText(diagnostic.messageText, " ").split("\n")[0]!;
   // Long inline types would quote the docs' own code back.
@@ -128,12 +157,11 @@ const tidy = (diagnostic: ts.Diagnostic) => {
 
 /** `files` are absolute paths that resolve the SDK from the version under test. */
 export const checkFiles = (files: string[]) => {
-  const program = ts.createProgram(files, OPTIONS);
+  // Every entry point is made part of the program, whether or not a file imports it.
+  const entries = files[0] ? entryFiles(files[0]) : [];
+  const program = ts.createProgram([...files, ...entries.map(([, file]) => file)], OPTIONS);
   const checker = program.getTypeChecker();
-  const rootFile = files[0] && ts.resolveModuleName(SDK, files[0], OPTIONS, ts.sys).resolvedModule?.resolvedFileName;
-  const rootSource = rootFile ? program.getSourceFile(rootFile) : undefined;
-  const rootModule = rootSource && checker.getSymbolAtLocation(rootSource);
-  const atRoot = new Set(rootModule ? checker.getExportsOfModule(rootModule).map((s) => s.name) : []);
+  const elsewhere = exportedBy(entries, program, checker);
   return files.map((path) => {
     const source = program.getSourceFile(path)!;
     const syntax = program.getSyntacticDiagnostics(source);
@@ -152,7 +180,7 @@ export const checkFiles = (files: string[]) => {
         for (const element of bindings.elements) {
           const name = (element.propertyName ?? element.name).text;
           imported.push(name);
-          if (!exported.has(name)) (atRoot.has(name) ? moved : missing).push(name);
+          if (!exported.has(name)) (elsewhere.has(name) ? moved : missing).push(name);
         }
       }
     }
@@ -173,7 +201,8 @@ export const checkFiles = (files: string[]) => {
               },
             ];
           });
-    return { path, parsed: syntax.length === 0, found, imported, missing, moved, removed };
+    const movedTo = Object.fromEntries(moved.map((name) => [name, elsewhere.get(name)!]));
+    return { path, parsed: syntax.length === 0, found, imported, missing, moved, movedTo, removed };
   });
 };
 
@@ -190,10 +219,7 @@ export const checkBlocks = async (version: string, blocks: Block[]): Promise<Res
     byPath.set(path, block);
   }
 
-  // The root module is only in the program if some file imports it.
-  const probe = join(out, "root-probe.ts");
-  await writeFile(probe, `export * from "${SDK}";\n`);
-  const checked = checkFiles([...byPath.keys(), probe]).filter((c) => c.path !== probe);
+  const checked = checkFiles([...byPath.keys()]);
   const names = (pick: (c: (typeof checked)[number]) => string[]) => [...new Set(checked.flatMap(pick))].sort();
   return {
     version,
@@ -204,6 +230,7 @@ export const checkBlocks = async (version: string, blocks: Block[]): Promise<Res
     importedNames: names((c) => c.imported),
     missingNames: names((c) => c.missing),
     movedNames: names((c) => c.moved).filter((name) => !checked.some((c) => c.missing.includes(name))),
+    movedTo: Object.assign({}, ...checked.map((c) => c.movedTo)),
     removedPaths: names((c) => c.removed),
     unparsed: checked.filter((c) => !c.parsed).map((c) => {
       const { page, block } = byPath.get(c.path)!;
@@ -221,7 +248,7 @@ export const checkExamples = async (version: string, files: string[]) => {
   const paths = await Promise.all(
     files.map(async (name) => {
       const path = join(out, name);
-      await writeFile(path, await import("node:fs/promises").then((fs) => fs.readFile(join(ROOT, "examples", name), "utf8")));
+      await writeFile(path, await readFile(join(ROOT, "examples", name), "utf8"));
       return path;
     }),
   );

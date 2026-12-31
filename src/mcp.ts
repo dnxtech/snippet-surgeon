@@ -25,7 +25,7 @@ export const createServer = () => {
         [
           `Checked ${report.generatedAt.slice(0, 10)} against SDK ${now.version}.`,
           `Names gone from the SDK: ${now.missingNames.join(", ")}`,
-          `Names that moved to the package root: ${now.movedNames.join(", ")}`,
+          `Names to import from another path: ${now.movedNames.map((n) => `${n} from ${now.movedTo[n]}`).join(", ")}`,
           ...problems.map((p) => `${p.page} block ${p.block} line ${p.line}: ${p.reason}`),
         ].join("\n"),
       );

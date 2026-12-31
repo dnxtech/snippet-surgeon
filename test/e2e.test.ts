@@ -47,7 +47,7 @@ test("deposit, private send and withdraw move made-up tokens through the deploye
   assert.equal(await balance(alice), amount("5.99"));
 
   // Spending the same note again is refused by the adapter's own nullifier set.
-  await assert.rejects(send(endpoints, chain, alice, beforeSend, payAddressOf(bob), token, amount("4")));
+  await assert.rejects(send(endpoints, chain, alice, beforeSend, payAddressOf(bob), token, amount("4")), /PreExistingNullifier/);
   assert.equal(await balance(bob), amount("4"));
 
   await withdraw(endpoints, chain, bob, await resources(bob), wallet.address, token, amount("3"));

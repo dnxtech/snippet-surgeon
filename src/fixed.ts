@@ -21,6 +21,9 @@ export const NOTE =
 export const filesOf = async (flow: Flow) =>
   Promise.all(FLOWS[flow].map(async (name) => ({ name, code: await readFile(join(ROOT, "examples", name), "utf8") })));
 
+/** Files adapted from Anoma's Apache-2.0 example travel with the licence. */
+const APACHE: readonly string[] = ["client.ts", "send.ts", "balance.ts"];
+
 /** Copies a flow's files into `dir`, leaving any file that is already there. */
 export const copyFlow = async (flow: Flow, dir: string) => {
   await mkdir(dir, { recursive: true });
@@ -33,6 +36,11 @@ export const copyFlow = async (flow: Flow, dir: string) => {
       await copyFile(join(ROOT, "examples", name), target);
       written.push(name);
     }
+  }
+  const licence = "LICENSE-Apache-2.0.txt";
+  if (written.some((name) => APACHE.includes(name)) && !existsSync(join(dir, licence))) {
+    await copyFile(join(ROOT, "LICENSES", "Apache-2.0.txt"), join(dir, licence));
+    written.push(licence);
   }
   return { written, kept };
 };

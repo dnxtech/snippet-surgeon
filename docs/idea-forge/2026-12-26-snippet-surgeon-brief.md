@@ -2,7 +2,8 @@
 
 ## Problem
 A developer on their first AnomaPay day copies the official build guide and its imports fail: across the SDK
-section of the docs, 27 of the 50 imported names are not exported by the current version (2.0.1). Hackathon
+section of the docs, 26 of the 51 imported names are not exported by the current version (2.0.1; count by the built
+checker, 2026-12-31). Hackathon
 builders have filed public issues asking how to reach the backend
 ([#88](https://github.com/anoma/anoma-app-sdk/issues/88), [#89](https://github.com/anoma/anoma-app-sdk/issues/89)).
 
@@ -61,7 +62,7 @@ their own app, and several ship MCP tools. Type-checking doc snippets is a known
 applying it to AnomaPay, where nobody has.
 
 ## Demo money shot (about 15 seconds, chain started beforehand)
-1. **Before:** the report page lists every failing example, headed "27 of 50 imported names missing"; the docs'
+1. **Before:** the report page lists every failing example, headed "26 of 51 imported names are gone"; the docs'
    private-send block, pasted into a project, shows red lines such as `TransferBackendClient is not exported`.
 2. **Action:** one command, `snippet-surgeon swap send`, puts the repaired example in its place.
 3. **After:** it runs on the local fork: deposit, private send, and the recipient's balance appears. Label on screen:
@@ -84,7 +85,7 @@ the only thing run is the fork test below.
 - npm `@anomaorg/anoma-app-sdk`: 2.0.1 (Apache-2.0), entry points `.` and `./primitives`, re-exports
   `@anomaorg/arm-bindings`. 1.0.0 (2026-08-25) removed `./api`, `./lib`, `./constants`, `./domain`. 2.0.0
   (2026-11-25) changed `Parameters` to `{ resources }`. Peers: viem ^2.53, zod ^4.
-- The count of 27 compares import names only. 0.18.1 already missed some; the gap widened at 1.0.0.
+- The first hand count was 27 of 50; the built checker finds 26 of 51. 0.18.1 already missed 13.
 - 0.18.1 still has the old API clients and response schemas under `./api` (Apache-2.0): a starting point, with older
   paths (`/api/v1/...`).
 - PR 90 (`examples/balance/src/api.ts`, `transfer.ts`) shows current backend and indexer calls.

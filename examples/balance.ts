@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from examples/balance/src/main.ts in pull request 90 of anoma/anoma-app-sdk.
+// Changed here: one chain, returns resources instead of totals, initialises the SDK itself.
 /**
  * Read an account's spendable resources.
  * Replaces `parseIndexerResourceResponse`, `buildTransactionLookup` and
@@ -6,6 +9,7 @@
 import {
   attachNullifiers,
   deserializeResourcesPayload,
+  initSdk,
   isAllowedToken,
   NullifierKey,
   pickNonEphemeralResources,
@@ -14,13 +18,15 @@ import {
   type UserKeyring,
 } from "@anomaorg/anoma-app-sdk";
 import { toHex } from "@anomaorg/anoma-app-sdk/primitives";
-import { getEncryptedResources, getSpentNullifiers, type Endpoints } from "./client.ts";
+import { getEncryptedResources, getSpentNullifiers, type Endpoints } from "./client.js";
 
 export const getResources = async (
   endpoints: Endpoints,
   chain: SupportedChainConfig,
   keyring: UserKeyring,
 ): Promise<AppResource[]> => {
+  // A keyring restored from storage has not initialised the SDK, and decryption then fails silently.
+  await initSdk();
   const encrypted = await getEncryptedResources(endpoints, {
     privateKey: toHex(keyring.discoveryKeyPair.privateKey),
     publicKey: toHex(keyring.discoveryKeyPair.publicKey),

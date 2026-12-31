@@ -14,6 +14,7 @@ export const adapterAbi = parseAbi([
   "struct Action { ResourceInstance[] resources; Delta unitDelta; bytes32 actionTreeRoot; }",
   "struct Transaction { Action[] actions; bytes deltaProof; bytes aggregationProof; bytes32 kindTreeRoot; }",
   "function execute(Transaction transaction)",
+  "error PreExistingNullifier(bytes32 nullifier)",
   "function latestCommitmentTreeRoot() view returns (bytes32)",
   "function RISC_ZERO_VERIFIER_ROUTER() view returns (address)",
   "function RISC_ZERO_VERIFIER_SELECTOR() view returns (bytes4)",

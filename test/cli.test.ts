@@ -18,7 +18,7 @@ test("swap writes a flow's files and never overwrites", async () => {
   try {
     await writeFile(join(dir, "client.ts"), "mine");
     const { stdout } = await cli("swap", "send", "--dir", dir);
-    assert.deepEqual((await readdir(dir)).sort(), ["client.ts", "send.ts"]);
+    assert.deepEqual((await readdir(dir)).sort(), ["LICENSE-Apache-2.0.txt", "client.ts", "send.ts"]);
     assert.equal(await readFile(join(dir, "client.ts"), "utf8"), "mine");
     assert.match(stdout, /left existing files untouched: client\.ts/);
     assert.match(stdout, /proof checking off/);

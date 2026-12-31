@@ -2,7 +2,7 @@
   "name": "snippet-surgeon",
   "version": "0.1.0",
   "description": "Finds AnomaPay doc examples that no longer compile and ships replacements that run on a local fork.",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,7 +13,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/standin.test.ts test/checker.test.ts test/cli.test.ts",
+    "test": "node --import tsx --test test/standin.test.ts test/checker.test.ts test/cli.test.ts test/client.test.ts",
     "test:e2e": "node --import tsx --test --test-concurrency=1 test/e2e.test.ts",
     "check": "tsx src/cli.ts check",
     "demo": "tsx src/cli.ts demo"

@@ -1,10 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from examples/balance/src/api.ts in pull request 90 of anoma/anoma-app-sdk.
+// Changed here: endpoints are parameters, submitting waits for the result, errors keep the request id.
 /**
  * The backend and indexer calls that `@anomaorg/anoma-app-sdk` dropped in 1.0.0.
  * Replaces `TransferBackendClient` and `IndexerClient` from the docs.
  *
- * Routes and shapes follow Anoma's own example in pull request 90 of
- * anoma/anoma-app-sdk (Apache-2.0). Point `backendUrl` and `indexerUrl` at your
- * service; this repository has only run them against a local stand-in.
+ * Anoma's production services, as that pull request names them, are
+ * https://pay.v2.prod.heliax.app (backend) and https://galileo.v2.prod.heliax.app
+ * (indexer). They are mainnet: everything sent there moves real funds. This
+ * repository has only run these calls against a local stand-in.
  */
 import type {
   EncryptedResource,
@@ -104,7 +108,23 @@ export const estimateFee = async (
   return base > percentage ? base : percentage;
 };
 
-/** Submits a request and waits until it is on chain. Against a real service this moves funds. */
+/**
+ * The request was accepted but its outcome is not known. Do NOT send again: check
+ * `requestId`, or read the balance, first. A second send can pay twice.
+ */
+export class PendingError extends Error {
+  readonly requestId: string;
+  constructor(requestId: string, cause: unknown) {
+    super(`Request ${requestId} was accepted, but its outcome is unknown. Do not send it again. (${String(cause)})`);
+    this.requestId = requestId;
+  }
+}
+
+/**
+ * Submits a request and waits until it is on chain. Against a real service this moves funds.
+ * If the call that submits it fails on the network, the service may still have it:
+ * read the balance before trying again.
+ */
 export const submit = async (
   { backendUrl }: Endpoints,
   network: string,
@@ -115,13 +135,22 @@ export const submit = async (
     `${backendUrl}/transactions/${network}`,
     toBackendParameters(parameters),
   );
-  for (let attempt = 0; attempt < 600; attempt += 1) {
-    const result = await request<TransactionResult>(`${backendUrl}/transactions/${requestId}`);
-    if (result.status === "failed") throw new Error(result.error ?? "The transaction failed");
-    if (result.status === "completed" && result.transactionHash) return result.transactionHash;
+  let failures = 0;
+  let last: unknown = "it did not finish in time";
+  for (let attempt = 0; attempt < 600 && failures < 20; attempt += 1) {
+    let result: TransactionResult | undefined;
+    try {
+      result = await request<TransactionResult>(`${backendUrl}/transactions/${requestId}`);
+      failures = 0;
+    } catch (error) {
+      failures += 1;
+      last = error;
+    }
+    if (result?.status === "failed") throw new Error(`Request ${requestId} failed: ${result.error ?? "no reason given"}`);
+    if (result?.status === "completed" && result.transactionHash) return result.transactionHash;
     await new Promise((resolve) => setTimeout(resolve, pollMs));
   }
-  throw new Error(`Request ${requestId} did not finish in time`);
+  throw new PendingError(requestId, last);
 };
 
 type IndexerResources = {
